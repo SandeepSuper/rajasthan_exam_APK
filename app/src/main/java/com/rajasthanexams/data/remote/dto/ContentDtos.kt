@@ -41,10 +41,12 @@ data class TestResponse(
 // Match Backend QuestionResponse
 data class QuestionResponse(
     val id: String,
-    val textHi: String,
-    val textEn: String,
-    val optionsHi: List<String>,
-    val optionsEn: List<String>,
+    // Nullable: Hindi-only (or English-only) questions come back with the
+    // other language as null, which crashed the app on non-null fields.
+    val textHi: String?,
+    val textEn: String?,
+    val optionsHi: List<String>?,
+    val optionsEn: List<String>?,
     val correctOptionIndex: Int,
     val solutionHi: String?,
     val solutionEn: String?,

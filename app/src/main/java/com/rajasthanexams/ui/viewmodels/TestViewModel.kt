@@ -146,10 +146,10 @@ class TestViewModel(application: Application) : AndroidViewModel(application) {
                 val uiQuestions = apiQuestions.map { q ->
                     Question(
                         id = q.id,
-                        questionEn = q.textEn,
-                        questionHi = q.textHi,
-                        optionsEn = q.optionsEn,
-                        optionsHi = q.optionsHi,
+                        questionEn = q.textEn ?: q.textHi ?: "",
+                        questionHi = q.textHi ?: q.textEn ?: "",
+                        optionsEn = q.optionsEn ?: q.optionsHi ?: emptyList(),
+                        optionsHi = q.optionsHi ?: q.optionsEn ?: emptyList(),
                         correctOptionIndex = q.correctOptionIndex,
                         solutionEn = q.solutionEn ?: "",
                         solutionHi = q.solutionHi ?: "",

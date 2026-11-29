@@ -236,10 +236,10 @@ class TestsByTypeViewModel : ViewModel() {
                 val questions = questionResponses.map { qr ->
                     com.rajasthanexams.data.Question(
                         id = qr.id,
-                        questionEn = qr.textEn,
-                        questionHi = qr.textHi,
-                        optionsEn = qr.optionsEn,
-                        optionsHi = qr.optionsHi,
+                        questionEn = qr.textEn ?: qr.textHi ?: "",
+                        questionHi = qr.textHi ?: qr.textEn ?: "",
+                        optionsEn = qr.optionsEn ?: qr.optionsHi ?: emptyList(),
+                        optionsHi = qr.optionsHi ?: qr.optionsEn ?: emptyList(),
                         correctOptionIndex = qr.correctOptionIndex,
                         solutionEn = qr.solutionEn ?: "",
                         solutionHi = qr.solutionHi ?: "",
